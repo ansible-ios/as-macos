@@ -35,20 +35,6 @@ public class CountriesConfiguration {
 
 
 
-private let phoneNumberUtil = NBPhoneNumberUtil()
-public func formatPhoneNumber(_ string: String) -> String {
-    if AnsiblePhoneNumber.hasPrefix(string) {
-        return AnsiblePhoneNumber.formatted(string)
-    }
-    do {
-        let number = try phoneNumberUtil.parse("+" + string, defaultRegion: nil)
-        return try phoneNumberUtil.format(number, numberFormat: .INTERNATIONAL)
-    } catch _ {
-        return string
-    }
-}
-
-
 private func removePlus(_ text: String?) -> String {
     var result = ""
     if let text = text {
@@ -120,13 +106,6 @@ public func formatPhoneNumberToMask(_ string: String, mask: String) -> String {
 }
 
 
-
-public func isViablePhoneNumber(_ string: String) -> Bool {
-    if AnsiblePhoneNumber.hasPrefix(string) {
-        return AnsiblePhoneNumber.isValid(string)
-    }
-    return phoneNumberUtil.isViablePhoneNumber(string)
-}
 
 public class ParsedPhoneNumber: Equatable {
     public let rawPhoneNumber: NBPhoneNumber?
