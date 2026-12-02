@@ -481,16 +481,19 @@ class AppDelegate: NSResponder, NSApplicationDelegate, NSUserNotificationCenterD
             return
         }
 
+        let scheme = "tg" as CFString
+        let handlers = LSCopyAllHandlersForURLScheme(scheme)?.takeRetainedValue() as? [String] ?? []
         let telegramBundleIds = ["ru.keepcoder.Telegram", "org.telegram.desktop"]
-        guard let telegram = workspace.urlsForApplications(toOpen: link).first(where: { app in
-            guard let id = Bundle(url: app)?.bundleIdentifier else { return false }
-            return telegramBundleIds.contains(id)
+        guard let telegram = handlers.first(where: { id in
+            telegramBundleIds.contains { $0.caseInsensitiveCompare(id) == .orderedSame }
         }) else {
             return
         }
 
-        UserDefaults.standard.set(true, forKey: migrationKey)
-        workspace.setDefaultApplication(at: telegram, toOpenURLsWithScheme: "tg")
+        let status = LSSetDefaultHandlerForURLScheme(scheme, telegram as CFString)
+        if status == noErr || status == userCanceledErr {
+            UserDefaults.standard.set(true, forKey: migrationKey)
+        }
     }
 
     private func launchInterface() {
