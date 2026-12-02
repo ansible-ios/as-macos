@@ -463,12 +463,36 @@ class AppDelegate: NSResponder, NSApplicationDelegate, NSUserNotificationCenterD
 //            MTLogSetEnabled(false)
 //        #endif
         
+        restoreTelegramLinkHandlerIfNeeded()
         launchInterface()
         
         
     }
     
     
+    private func restoreTelegramLinkHandlerIfNeeded() {
+        let workspace = NSWorkspace.shared
+        let migrationKey = "didRequestTelegramLinkHandlerRepair"
+        guard !UserDefaults.standard.bool(forKey: migrationKey),
+              let link = URL(string: "tg://resolve"),
+              let bundleId = Bundle.main.bundleIdentifier,
+              let current = workspace.urlForApplication(toOpen: link),
+              Bundle(url: current)?.bundleIdentifier == bundleId else {
+            return
+        }
+
+        let telegramBundleIds = ["ru.keepcoder.Telegram", "org.telegram.desktop"]
+        guard let telegram = workspace.urlsForApplications(toOpen: link).first(where: { app in
+            guard let id = Bundle(url: app)?.bundleIdentifier else { return false }
+            return telegramBundleIds.contains(id)
+        }) else {
+            return
+        }
+
+        UserDefaults.standard.set(true, forKey: migrationKey)
+        workspace.setDefaultApplication(at: telegram, toOpenURLsWithScheme: "tg")
+    }
+
     private func launchInterface() {
         initializeAccountManagement()
         
