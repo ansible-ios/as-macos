@@ -463,12 +463,6 @@ class AppDelegate: NSResponder, NSApplicationDelegate, NSUserNotificationCenterD
 //            MTLogSetEnabled(false)
 //        #endif
         
-        let bundleId = Bundle.main.bundleIdentifier
-        if let bundleId = bundleId {
-            LSSetDefaultHandlerForURLScheme("tg" as CFString, bundleId as CFString)
-        }
-        
-        
         launchInterface()
         
         
