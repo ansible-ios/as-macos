@@ -40,7 +40,7 @@ bash scripts/build-ansible.sh --run
 | --- | --- |
 | [as-libvoip](https://github.com/ansible-ios/as-libvoip) | [github.com/telegramdesktop/libtgvoip](https://github.com/telegramdesktop/libtgvoip) |
 | [as-sparkle](https://github.com/ansible-ios/as-sparkle) | [github.com/macosswift/sparkle](https://github.com/macosswift/sparkle) |
-| [as-ios-macos-deps](https://github.com/ansible-ios/as-ios-macos-deps) | [github.com/TelegramMessenger/Telegram-iOS](https://github.com/TelegramMessenger/Telegram-iOS) |
+| [as-ios](https://github.com/ansible-ios/as-ios) | [github.com/TelegramMessenger/Telegram-iOS](https://github.com/TelegramMessenger/Telegram-iOS) |
 | [as-calls](https://github.com/ansible-ios/as-calls) | [github.com/ali-fareed/tgcalls](https://github.com/ali-fareed/tgcalls) |
 | [as-owt](https://github.com/ansible-ios/as-owt) | [github.com/macosswift/tg_owt](https://github.com/macosswift/tg_owt) |
 | [as-libprisma](https://github.com/ansible-ios/as-libprisma) | [github.com/TelegramMessenger/libprisma](https://github.com/TelegramMessenger/libprisma) |

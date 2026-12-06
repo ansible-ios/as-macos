@@ -6,9 +6,9 @@
 	url = https://github.com/ansible-ios/as-sparkle.git
 	branch = master
 [submodule "submodules/telegram-ios"]
-	branch = master
+	branch = compat/macos-4.3
 	path = submodules/ansible-ios
-	url = https://github.com/ansible-ios/as-ios-macos-deps.git
+	url = https://github.com/ansible-ios/as-ios.git
 [submodule "submodules/tgcalls"]
 	path = submodules/tgcalls
 	url = https://github.com/ansible-ios/as-calls.git
